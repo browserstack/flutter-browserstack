@@ -154,7 +154,25 @@ curl -u "$BROWSERSTACK_USERNAME:$BROWSERSTACK_ACCESS_KEY" \
 
    `BrowserStack.init()` sets up the integration test binding, so call it before anything else in `main()`. If your tests call `IntegrationTestWidgetsFlutterBinding.ensureInitialized()`, remove that line or move it after `BrowserStack.init()`. If the binding is created first, fewer actions get an accessibility scan.
 
-   If one entry file runs your other test files (for example `group('login', login.main)`), call `BrowserStack.init()` once at the top of the entry file's `main()`, before any `group()`. A call made inside a `group()` only covers that group's tests; the device log warns about it.
+   If you run several test files from one entry file, call `BrowserStack.init()` once at the top of the entry file's `main()`, before any `group()`:
+
+   ```dart
+   // integration_test/all_tests.dart
+   import 'package:browserstack_dart_sdk/browserstack_dart_sdk.dart';
+   import 'package:flutter_test/flutter_test.dart';
+
+   import 'login_test.dart' as login;
+   import 'checkout_test.dart' as checkout;
+
+   void main() {
+     BrowserStack.init();
+
+     group('login', login.main);
+     group('checkout', checkout.main);
+   }
+   ```
+
+   Then build with `-t integration_test/all_tests.dart`. The `BrowserStack.init()` calls inside `login_test.dart` and `checkout_test.dart` can stay: after the first call, later calls do nothing. If `init()` only runs inside a `group()`, only that group's tests are reported, and the device log warns about it.
 
 3. Make sure your app has the native test runners that `integration_test` needs on BrowserStack, as in this repo:
    - Android: an instrumentation test like `MainActivityTest.java`, and `testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"` in `android/app/build.gradle.kts`.
