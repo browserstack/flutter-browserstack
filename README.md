@@ -154,6 +154,8 @@ curl -u "$BROWSERSTACK_USERNAME:$BROWSERSTACK_ACCESS_KEY" \
 
    `BrowserStack.init()` sets up the integration test binding, so call it before anything else in `main()`. If your tests call `IntegrationTestWidgetsFlutterBinding.ensureInitialized()`, remove that line or move it after `BrowserStack.init()`. If the binding is created first, fewer actions get an accessibility scan.
 
+   If one entry file runs your other test files (for example `group('login', login.main)`), call `BrowserStack.init()` once at the top of the entry file's `main()`, before any `group()`. A call made inside a `group()` only covers that group's tests; the device log warns about it.
+
 3. Make sure your app has the native test runners that `integration_test` needs on BrowserStack, as in this repo:
    - Android: an instrumentation test like `MainActivityTest.java`, and `testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"` in `android/app/build.gradle.kts`.
    - iOS: a `RunnerTests` target with `RunnerTests.m`.
