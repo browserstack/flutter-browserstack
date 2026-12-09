@@ -10,7 +10,7 @@ Both products come from the BrowserStack Dart package [`browserstack_dart_sdk`](
 |---|---|
 | `lib/main.dart` | The app: a counter, a form and a details page. It has two accessibility issues on purpose, so the App Accessibility report has something to show. |
 | `integration_test/app_test.dart` | Tests for the app. |
-| `integration_test/accessibility_test.dart` | Tests that read App Accessibility results from test code, scan on demand, and skip scans with a tag. |
+| `integration_test/accessibility_test.dart` | Tests that scan on demand and skip scans with a tag. |
 | `android/app/src/androidTest/java/com/browserstack/flutter_browserstack/MainActivityTest.java` | Runs the Flutter tests through Android instrumentation. |
 | `ios/RunnerTests/RunnerTests.m` | Runs the Flutter tests through XCTest. |
 
@@ -193,7 +193,7 @@ From test code you can also:
 - get the list of those issues: `await BrowserStack.accessibility.getResults()`
 - scan the screen at any point: `await BrowserStack.accessibility.performScan('name of the scan')`
 
-`integration_test/accessibility_test.dart` shows all three. To run it, build with `-t integration_test/accessibility_test.dart` and add the `skipA11y` option below to the build request.
+`integration_test/accessibility_test.dart` shows on-demand scans and tags. To run it, build with `-t integration_test/accessibility_test.dart` and add the `skipA11y` option below to the build request.
 
 Options go in `accessibilityOptions` in the build request. For example, to skip scans in tests tagged `skipA11y`:
 

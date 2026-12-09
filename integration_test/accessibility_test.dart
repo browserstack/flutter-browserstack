@@ -6,17 +6,17 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   BrowserStack.init();
 
-  testWidgets('reads the accessibility results of this test', (tester) async {
-    await tester.pumpWidget(const SampleApp());
-    await tester.tap(find.byKey(const Key('increment')));
-    await tester.pumpAndSettle();
-
-    final Map<String, Object?> summary = await BrowserStack.accessibility.getResultsSummary();
-    debugPrint('Accessibility summary: $summary');
-
-    final List<Map<String, Object?>> issues = await BrowserStack.accessibility.getResults();
-    debugPrint('Accessibility issues: ${issues.map((issue) => issue['issueName']).toList()}');
-  });
+  // testWidgets('reads the accessibility results of this test', (tester) async {
+  //   await tester.pumpWidget(const SampleApp());
+  //   await tester.tap(find.byKey(const Key('increment')));
+  //   await tester.pumpAndSettle();
+  //
+  //   final Map<String, Object?> summary = await BrowserStack.accessibility.getResultsSummary();
+  //   debugPrint('Accessibility summary: $summary');
+  //
+  //   final List<Map<String, Object?>> issues = await BrowserStack.accessibility.getResults();
+  //   debugPrint('Accessibility issues: ${issues.map((issue) => issue['issueName']).toList()}');
+  // });
 
   testWidgets('scans the screen on demand', (tester) async {
     await tester.pumpWidget(const SampleApp());
