@@ -6,17 +6,20 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   BrowserStack.init();
 
-  testWidgets('reads the accessibility results of this test', (tester) async {
-    await tester.pumpWidget(const SampleApp());
-    await tester.tap(find.byKey(const Key('increment')));
-    await tester.pumpAndSettle();
-
-    final Map<String, Object?> summary = await BrowserStack.accessibility.getResultsSummary();
-    debugPrint('Accessibility summary: $summary');
-
-    final List<Map<String, Object?>> issues = await BrowserStack.accessibility.getResults();
-    debugPrint('Accessibility issues: ${issues.map((issue) => issue['issueName']).toList()}');
-  });
+  // getResultsSummary() and getResults() return nothing on iOS for now: App Accessibility doesn't
+  // serve per-test results there during a run, and getResults() first waits up to the scanner
+  // processing timeout (6 minutes by default), long enough for Xcode to stop the run.
+  // testWidgets('reads the accessibility results of this test', (tester) async {
+  //   await tester.pumpWidget(const SampleApp());
+  //   await tester.tap(find.byKey(const Key('increment')));
+  //   await tester.pumpAndSettle();
+  //
+  //   final Map<String, Object?> summary = await BrowserStack.accessibility.getResultsSummary();
+  //   debugPrint('Accessibility summary: $summary');
+  //
+  //   final List<Map<String, Object?>> issues = await BrowserStack.accessibility.getResults();
+  //   debugPrint('Accessibility issues: ${issues.map((issue) => issue['issueName']).toList()}');
+  // });
 
   testWidgets('scans the screen on demand', (tester) async {
     await tester.pumpWidget(const SampleApp());
