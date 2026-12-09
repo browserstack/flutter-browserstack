@@ -6,9 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   BrowserStack.init();
 
-  // getResultsSummary() and getResults() return nothing on iOS for now: App Accessibility doesn't
-  // serve per-test results there during a run, and getResults() first waits up to the scanner
-  // processing timeout (6 minutes by default), long enough for Xcode to stop the run.
   // testWidgets('reads the accessibility results of this test', (tester) async {
   //   await tester.pumpWidget(const SampleApp());
   //   await tester.tap(find.byKey(const Key('increment')));

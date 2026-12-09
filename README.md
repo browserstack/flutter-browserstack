@@ -10,7 +10,7 @@ Both products come from the BrowserStack Dart package [`browserstack_dart_sdk`](
 |---|---|
 | `lib/main.dart` | The app: a counter, a form and a details page. It has two accessibility issues on purpose, so the App Accessibility report has something to show. |
 | `integration_test/app_test.dart` | Tests for the app. |
-| `integration_test/accessibility_test.dart` | Tests that scan on demand and skip scans with a tag. A test that reads App Accessibility results from test code is there too, commented out (see [App Accessibility in your tests](#app-accessibility-in-your-tests)). |
+| `integration_test/accessibility_test.dart` | Tests that scan on demand and skip scans with a tag. |
 | `android/app/src/androidTest/java/com/browserstack/flutter_browserstack/MainActivityTest.java` | Runs the Flutter tests through Android instrumentation. |
 | `ios/RunnerTests/RunnerTests.m` | Runs the Flutter tests through XCTest. |
 
@@ -189,11 +189,9 @@ You don't need any other code. When the tests run anywhere other than BrowserSta
 App Accessibility scans the screen before each action your test takes (a tap, a drag, entering text and so on) and once at the end of each test. It scans what's on the screen at that moment, so call `await tester.pumpAndSettle()` after each step to let the app finish drawing before the next action.
 
 From test code you can also:
+- get a summary of the issues found so far in the test: `await BrowserStack.accessibility.getResultsSummary()`
+- get the list of those issues: `await BrowserStack.accessibility.getResults()`
 - scan the screen at any point: `await BrowserStack.accessibility.performScan('name of the scan')`
-- get a summary of the issues found so far in the test (Android only for now): `await BrowserStack.accessibility.getResultsSummary()`
-- get the list of those issues (Android only for now): `await BrowserStack.accessibility.getResults()`
-
-On iOS, App Accessibility doesn't return per-test results during the run yet, so both calls return nothing. `getResults()` first waits up to the scanner processing timeout (6 minutes by default), which is long enough for Xcode to stop the whole run. That's why `integration_test/accessibility_test.dart` keeps the test that calls them commented out. If you call them on iOS anyway, shorten the wait with `"scannerProcessingTimeout": 30` in `accessibilityOptions`.
 
 `integration_test/accessibility_test.dart` shows on-demand scans and tags. To run it, build with `-t integration_test/accessibility_test.dart` and add the `skipA11y` option below to the build request.
 
